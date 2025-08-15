@@ -16,7 +16,7 @@ export const inference = async (inferenceData) => {
 
 export const getInferenceResults = async (myotube_hash, nuclei_hash) => {
   const config = useRuntimeConfig();
-  const path = config.public.backendBase + "inference/get_data/" + myotube_hash + "/" + nuclei_hash;
+  const path = config.public.backendBase + "inference/" + myotube_hash + "/" + nuclei_hash;
 
   const { data, error } = await useFetch(path);
 

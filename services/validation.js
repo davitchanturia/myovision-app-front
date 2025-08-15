@@ -16,7 +16,7 @@ export const validate = async (validationData) => {
 
 export const getContours = async (hash) => {
   const config = useRuntimeConfig();
-  const path = config.public.backendBase + "get_contours/" + hash;
+  const path = config.public.backendBase + "contours/" + hash;
 
   const { data, error } = await useFetch(path);
 
