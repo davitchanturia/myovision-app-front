@@ -87,7 +87,7 @@
 
     <div class="grid grid-cols-2 gap-2 mt-8">
       <fileUploader
-        label="primary"
+        label="myotubes"
         :required="useForInference ? false : true"
         class="col-span-1"
         button-text="upload image"
@@ -95,7 +95,7 @@
       />
       <fileUploader
         v-if="useForInference"
-        label="secondary"
+        label="nucleis"
         :required="false"
         class="col-span-1"
         button-text="upload image"

@@ -1,6 +1,6 @@
 export const checkConnectionStatus = async () => {
   const config = useRuntimeConfig();
-  const path = config.public.backendBase + "redis_status/";
+  const path = config.public.backendBase + "check-redis";
 
   return useFetch(path);
 };

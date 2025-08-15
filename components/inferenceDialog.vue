@@ -22,7 +22,7 @@
         <template #close>
           <Transition>
             <span v-if="imageMisses" class="mt-2 text-red-500 font-mono text-sm"
-              >you have to upload min 1 image</span
+              >Upload both Myotubes and Nucleis</span
             >
           </Transition>
           <v-btn variant="text" @click="showDialog = false"> close </v-btn>
@@ -48,7 +48,7 @@ const inferenceStore = useInferenceStore();
 const isLoading = ref(false);
 
 const sendRequestHandler = async (data) => {
-  if (data.image === null && data.image_secondary === null) {
+  if (data.image === null || data.image_secondary === null) {
     imageMisses.value = true;
 
     setTimeout(() => {

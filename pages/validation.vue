@@ -77,7 +77,7 @@ onBeforeMount(() => {
 
   const url =
     config.public.websocketBase +
-    "validation/" +
+    "validation/ws/" +
     validationStore.responseValue.value?.image_hash;
 
   socket.value = new WebSocket(url);
@@ -174,17 +174,17 @@ const validationDone = ref(false);
 const handleMessage = async (event, canvas) => {
   const parsedData = JSON.parse(event.data);
 
-  if (parsedData.roi_coords === null) {
+  if (parsedData.coords === null) {
     return;
   }
 
-  activeCoordinates.value = parsedData.roi_coords;
+  activeCoordinates.value = parsedData.coords;
 
   const color = contourColor();
 
-  await updateCanvas(parsedData.roi_coords, canvas, color);
+  await updateCanvas(parsedData.coords, canvas, color);
 
-  if (parsedData.contour_id === parsedData.total) {
+  if (parsedData.id === parsedData.total) {
     setTimeout(() => {
       validationDone.value = true;
     }, 1500);

@@ -84,7 +84,7 @@ onBeforeMount(() => {
 
   const url =
     config.public.websocketBase +
-    "inference/" +
+    "inference/ws/" +
     inferenceStore.responseValue.value?.image_hash +
     "/" +
     inferenceStore.responseValue.value?.image_secondary_hash;
@@ -149,16 +149,16 @@ const getCursorPosition = (event) => {
 const handleMessage = async (event) => {
   const parsedData = JSON.parse(event.data);
 
-  if (parsedData?.info_data?.myotube === null) {
+  if (parsedData?.myotube === null) {
     noResult.value = true;
     return;
   }
   noResult.value = false;
 
-  myotubeData.value = convertJsonToArray(parsedData?.info_data?.myotube);
+  myotubeData.value = convertJsonToArray(parsedData?.myotube);
 
-  if (parsedData?.info_data?.clusters !== null) {
-    clusterData.value = parsedData?.info_data?.clusters.map((element) =>
+  if (parsedData?.clusters !== null) {
+    clusterData.value = parsedData?.clusters.map((element) =>
       convertJsonToArray(element),
     );
   }
